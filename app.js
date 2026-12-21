@@ -191,6 +191,12 @@
   });
 
   const params = new URLSearchParams(window.location.search);
-  const initialMode = params.get('modo');
-  setMode(initialMode || 'porcentagem');
+  const initialMode = (params.get('modo') || '').toLowerCase();
+  if (initialMode === 'acrescimo') {
+    if (els.descTipo) els.descTipo.value = 'acrescimo';
+    setMode('desconto');
+  } else {
+    if (initialMode === 'desconto' && els.descTipo) els.descTipo.value = 'desconto';
+    setMode(initialMode || 'porcentagem');
+  }
 })();
