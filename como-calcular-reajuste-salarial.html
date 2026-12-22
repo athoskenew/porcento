@@ -1,14 +1,21 @@
-<!doctype html>
-<html lang="pt-BR">
+<!DOCTYPE html>
+<html lang="pt-BR" data-kit="porcento">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Como calcular reajuste salarial de 5%, 6% ou 10% | Porcento</title>
   <meta name="description" content="Aprenda a calcular reajuste salarial: veja quanto aumenta e qual será o novo salário com exemplos de 5%, 6% e 10%, sem confundir valor bruto e líquido.">
   <link rel="canonical" href="https://porcento.191-252-92-53.sslip.io/como-calcular-reajuste-salarial.html">
-  <script>(function(){try{var t=localStorage.getItem('porcento-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-ct-theme',t);}}catch(e){}})();</script>
-  <link rel="stylesheet" href="/cetrel/tokens.css">
-  <link rel="stylesheet" href="/style.css">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#2B2D30">
+  <meta name="generator" content="Kit Claro 2.0.0">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function(){var d=document.documentElement,m;try{m=localStorage.getItem('ct-theme')||localStorage.getItem('porcento-theme')||localStorage.getItem('recibo-theme')}catch(e){}if(m!=='light'&&m!=='dark'){m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.ctThemeMode='auto'}else d.dataset.ctThemeMode=m;d.dataset.ctTheme=m})()</script>
+  <link rel="stylesheet" href="/cetrel/tokens.css?v=2.0.0">
+  <link rel="stylesheet" href="/kit.css?v=2.0.0">
+  <script src="/cetrel/cetrel.js?v=2.0.0" defer></script>
+  <script src="/kit.js?v=2.0.0" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -56,114 +63,84 @@
   </script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar__inner">
-      <a href="/" class="brand"><span class="brand__mark" aria-hidden="true">%</span><span class="brand__name">Porcento</span></a>
-      <button type="button" id="themeToggle" class="theme-btn" aria-label="Alternar tema claro e escuro" aria-pressed="false"><span id="themeIcon" aria-hidden="true">☾</span></button>
-    </div>
-  </header>
-
-  <main class="container main">
-    <article class="article">
-      <h1>Como calcular reajuste salarial e descobrir o novo salário</h1>
-      <p>Para calcular um reajuste salarial, multiplique o salário usado como base pelo percentual de aumento e divida por 100. Some o resultado ao salário-base para encontrar o novo valor. Por exemplo, um reajuste de 6% sobre R$ 2.500,00 corresponde a R$ 150,00; o novo salário bruto fica em <strong>R$ 2.650,00</strong>.</p>
-
-      <h2>Fórmula do reajuste salarial</h2>
-      <div class="formula-box">Valor do aumento = salário-base × percentual ÷ 100 &nbsp;·&nbsp; Novo salário = salário-base + valor do aumento</div>
-      <a class="cta-inline" href="/?modo=acrescimo">Abrir o Porcento no modo Acréscimo (+)</a>
-
-      <p>A tabela usa valores mensais <strong>brutos</strong> apenas para demonstrar a conta. Os centavos e resultados são exatos para estes exemplos; aplique na prática o percentual e a base definidos para o seu caso.</p>
-      <div style="overflow-x:auto">
-        <table class="guide-table">
-          <thead>
-            <tr>
-              <th>Salário-base mensal</th>
-              <th>Reajuste</th>
-              <th>Cálculo do aumento</th>
-              <th>Aumento</th>
-              <th>Novo salário bruto</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>R$ 2.000,00</td>
-              <td>5%</td>
-              <td>R$ 2.000,00 × 5 ÷ 100</td>
-              <td>R$ 100,00</td>
-              <td><strong>R$ 2.100,00</strong></td>
-            </tr>
-            <tr>
-              <td>R$ 2.500,00</td>
-              <td>6%</td>
-              <td>R$ 2.500,00 × 6 ÷ 100</td>
-              <td>R$ 150,00</td>
-              <td><strong>R$ 2.650,00</strong></td>
-            </tr>
-            <tr>
-              <td>R$ 3.500,00</td>
-              <td>7%</td>
-              <td>R$ 3.500,00 × 7 ÷ 100</td>
-              <td>R$ 245,00</td>
-              <td><strong>R$ 3.745,00</strong></td>
-            </tr>
-            <tr>
-              <td>R$ 4.800,00</td>
-              <td>10%</td>
-              <td>R$ 4.800,00 × 10 ÷ 100</td>
-              <td>R$ 480,00</td>
-              <td><strong>R$ 5.280,00</strong></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h2>Passo a passo</h2>
-      <ol>
-        <li>Identifique o salário que será usado como base e o percentual aplicável.</li>
-        <li>Calcule o aumento: salário-base × percentual ÷ 100.</li>
-        <li>Some o aumento ao salário-base para obter o novo valor bruto.</li>
-        <li>Confira o resultado com a regra de arredondamento e as condições que se aplicam ao seu reajuste.</li>
-      </ol>
-      <p>Por exemplo, para R$ 3.500,00 com 7%: <strong>R$ 3.500,00 × 7 ÷ 100 = R$ 245,00</strong>. Então, <strong>R$ 3.500,00 + R$ 245,00 = R$ 3.745,00 brutos</strong>.</p>
-
-      <h2>O reajuste bruto não é o mesmo que o aumento líquido</h2>
-      <p>Os exemplos calculam o valor bruto e não estimam descontos, benefícios ou o valor líquido recebido. O percentual, a base e a data de aplicação podem variar conforme o acordo, a convenção coletiva, o contrato e as regras aplicáveis. Confira a informação oficial da sua categoria ou empregador; esta conta é apenas uma ferramenta matemática, não uma confirmação de direito ou orientação trabalhista.</p>
-      <p>Se você já conhece o salário antes e depois e quer descobrir qual foi a variação percentual, veja também o guia de variação:</p>
-      <a class="cta-inline" href="/como-calcular-aumento-percentual-entre-dois-valores.html">Como calcular aumento percentual entre dois valores</a>
-
-      <h2>Perguntas frequentes</h2>
-      <h3>Quanto é um reajuste de 5% em um salário de R$ 2.000?</h3>
-      <p>Cinco por cento de R$ 2.000,00 são <strong>R$ 100,00</strong> (2.000 × 5 ÷ 100). Somando ao salário-base, o novo salário bruto é <strong>R$ 2.100,00</strong>.</p>
-
-      <h3>Como calcular o salário depois de um aumento percentual?</h3>
-      <p>Multiplique o salário-base pelo percentual e divida por 100 para achar o aumento; depois some esse valor ao salário-base. Para R$ 2.500,00 e 6%, por exemplo, o aumento é R$ 150,00 e o novo valor bruto é R$ 2.650,00.</p>
-
-      <h3>O reajuste percentual é aplicado ao salário bruto ou líquido?</h3>
-      <p>Os exemplos deste guia aplicam o percentual ao valor bruto informado como base e não calculam o líquido. A base efetiva e as condições do reajuste dependem do acordo, contrato e regras aplicáveis; confirme-as na fonte oficial da sua categoria ou empregador.</p>
-    </article>
-  </main>
-
-  <footer class="footer">
-    <section class="kc-more no-print" aria-label="Mais ferramentas do dia a dia">
-      <h2 class="kc-more__title">Mais ferramentas do dia a dia</h2>
-      <p class="kc-more__lead">Talvez estas também ajudem:</p>
-      <nav class="kc-more__links" aria-label="Ferramentas relacionadas">
-        <a href="https://juros.191-252-92-53.sslip.io/">Juro Claro</a>
-        <a href="https://proporcao.191-252-92-53.sslip.io/">Proporção Clara</a>
-        <a href="https://metragem.191-252-92-53.sslip.io/">Metragem Clara</a>
-        <a class="kc-more__all" href="https://kitclaro.191-252-92-53.sslip.io/">Ver todas as ferramentas</a>
-      </nav>
-    </section>
-    <div class="container footer__inner">
-      <p>Porcento — cálculo local no navegador.</p>
-      <nav class="footer__links" aria-label="Guias">
-        <a href="/">Calculadora</a>
-        <a href="/como-calcular-porcentagem-de-um-valor.html">Porcentagem</a>
-        <a href="/como-calcular-desconto-em-porcentagem.html">Desconto</a>
-        <a href="/como-calcular-aumento-percentual-entre-dois-valores.html">Aumento percentual</a>
-      </nav>
-    </div>
-  </footer>
-  <script src="/app.js" defer></script>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="top no-print"><div class="wrap">
+  <a class="brand" href="/"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M18 6 6 18"/><circle cx="7" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="17" r="2.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Porcento</span></a>
+  <nav aria-label="Principal"><a href="/">Calculadora</a><ct-theme-toggle></ct-theme-toggle></nav>
+</div></header>
+<main id="conteudo" class="wrap">
+<nav class="crumb" aria-label="Caminho"><a href="/">Porcento</a><span aria-hidden="true">/</span><a href="/#guias">Guias</a></nav>
+<div class="read"><article class="art">
+<h1>Como calcular reajuste salarial e descobrir o novo salário</h1>
+<p>Para calcular um reajuste salarial, multiplique o salário usado como base pelo percentual de aumento e divida por 100. Some o resultado ao salário-base para encontrar o novo valor. Por exemplo, um reajuste de 6% sobre R$ 2.500,00 corresponde a R$ 150,00; o novo salário bruto fica em <strong>R$ 2.650,00</strong>.</p>
+<h2 id="formula-do-reajuste-salarial">Fórmula do reajuste salarial</h2>
+<div class="formula">Valor do aumento = salário-base × percentual ÷ 100  ·  Novo salário = salário-base + valor do aumento</div>
+<div class="go"><ct-button href="/?modo=acrescimo" icon-end="arrow-right" raised="">Abrir o Porcento no modo Acréscimo (+)</ct-button></div>
+<p>A tabela usa valores mensais <strong>brutos</strong> apenas para demonstrar a conta. Os centavos e resultados são exatos para estes exemplos; aplique na prática o percentual e a base definidos para o seu caso.</p>
+<div aria-label="Tabela" class="tw" role="region" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Salário-base mensal</th>
+<th>Reajuste</th>
+<th>Cálculo do aumento</th>
+<th>Aumento</th>
+<th>Novo salário bruto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R$ 2.000,00</td>
+<td>5%</td>
+<td>R$ 2.000,00 × 5 ÷ 100</td>
+<td>R$ 100,00</td>
+<td><strong>R$ 2.100,00</strong></td>
+</tr>
+<tr>
+<td>R$ 2.500,00</td>
+<td>6%</td>
+<td>R$ 2.500,00 × 6 ÷ 100</td>
+<td>R$ 150,00</td>
+<td><strong>R$ 2.650,00</strong></td>
+</tr>
+<tr>
+<td>R$ 3.500,00</td>
+<td>7%</td>
+<td>R$ 3.500,00 × 7 ÷ 100</td>
+<td>R$ 245,00</td>
+<td><strong>R$ 3.745,00</strong></td>
+</tr>
+<tr>
+<td>R$ 4.800,00</td>
+<td>10%</td>
+<td>R$ 4.800,00 × 10 ÷ 100</td>
+<td>R$ 480,00</td>
+<td><strong>R$ 5.280,00</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="passo-a-passo">Passo a passo</h2>
+<ol>
+<li>Identifique o salário que será usado como base e o percentual aplicável.</li>
+<li>Calcule o aumento: salário-base × percentual ÷ 100.</li>
+<li>Some o aumento ao salário-base para obter o novo valor bruto.</li>
+<li>Confira o resultado com a regra de arredondamento e as condições que se aplicam ao seu reajuste.</li>
+</ol>
+<p>Por exemplo, para R$ 3.500,00 com 7%: <strong>R$ 3.500,00 × 7 ÷ 100 = R$ 245,00</strong>. Então, <strong>R$ 3.500,00 + R$ 245,00 = R$ 3.745,00 brutos</strong>.</p>
+<h2 id="o-reajuste-bruto-nao-e-o-mesmo-que-o-aumento-liquido">O reajuste bruto não é o mesmo que o aumento líquido</h2>
+<p>Os exemplos calculam o valor bruto e não estimam descontos, benefícios ou o valor líquido recebido. O percentual, a base e a data de aplicação podem variar conforme o acordo, a convenção coletiva, o contrato e as regras aplicáveis. Confira a informação oficial da sua categoria ou empregador; esta conta é apenas uma ferramenta matemática, não uma confirmação de direito ou orientação trabalhista.</p>
+<p>Se você já conhece o salário antes e depois e quer descobrir qual foi a variação percentual, veja também o guia de variação:</p>
+<div class="links"><a href="/como-calcular-aumento-percentual-entre-dois-valores.html">Como calcular aumento percentual entre dois valores</a></div>
+<h2 id="perguntas-frequentes">Perguntas frequentes</h2>
+<h3>Quanto é um reajuste de 5% em um salário de R$ 2.000?</h3>
+<p>Cinco por cento de R$ 2.000,00 são <strong>R$ 100,00</strong> (2.000 × 5 ÷ 100). Somando ao salário-base, o novo salário bruto é <strong>R$ 2.100,00</strong>.</p>
+<h3>Como calcular o salário depois de um aumento percentual?</h3>
+<p>Multiplique o salário-base pelo percentual e divida por 100 para achar o aumento; depois some esse valor ao salário-base. Para R$ 2.500,00 e 6%, por exemplo, o aumento é R$ 150,00 e o novo valor bruto é R$ 2.650,00.</p>
+<h3>O reajuste percentual é aplicado ao salário bruto ou líquido?</h3>
+<p>Os exemplos deste guia aplicam o percentual ao valor bruto informado como base e não calculam o líquido. A base efetiva e as condições do reajuste dependem do acordo, contrato e regras aplicáveis; confirme-as na fonte oficial da sua categoria ou empregador.</p>
+</article><aside class="toc no-print"><strong>Nesta página</strong><ol><li><a href="#formula-do-reajuste-salarial">Fórmula do reajuste salarial</a></li><li><a href="#passo-a-passo">Passo a passo</a></li><li><a href="#o-reajuste-bruto-nao-e-o-mesmo-que-o-aumento-liquido">O reajuste bruto não é o mesmo que o aumento líquido</a></li><li><a href="#perguntas-frequentes">Perguntas frequentes</a></li></ol><ct-button href="/" variant="soft" size="sm">Abrir a calculadora</ct-button></aside></div>
+</main>
+<footer class="bottom no-print"><div class="wrap"><section aria-label="Mais ferramentas do dia a dia"><h2>Mais ferramentas do dia a dia</h2><nav class="more" aria-label="Ferramentas relacionadas"><a href="https://juros.191-252-92-53.sslip.io/"><span class="mark" data-kit="juros" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" d="M5 20v-4M12 20V11M19 20V4"/></svg></span>Juro Claro</a><a href="https://proporcao.191-252-92-53.sslip.io/"><span class="mark" data-kit="proporcao" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4" d="M4 7.500h6M4 16.500h11M15 7.500h5M20 16.500h0"/></svg></span>Proporção Clara</a><a href="https://metragem.191-252-92-53.sslip.io/"><span class="mark" data-kit="metragem" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4 4h16v16H4zM4 12h8M12 4v16"/></svg></span>Metragem Clara</a><a class="all" href="https://kitclaro.191-252-92-53.sslip.io/">Ver todas as ferramentas</a></nav></section><div class="fine"><span>Porcento — cálculo local no navegador</span><nav aria-label="Links úteis"><a href="/">Calculadora</a><a href="/como-calcular-porcentagem-de-um-valor.html">Porcentagem</a><a href="/como-calcular-desconto-em-porcentagem.html">Desconto</a><a href="/como-calcular-aumento-percentual-entre-dois-valores.html">Aumento percentual</a></nav></div></div></footer>
 </body>
 </html>

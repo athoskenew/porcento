@@ -2,26 +2,7 @@
   const fmt = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 4 });
   const fmt2 = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 });
 
-  const themeBtn = document.getElementById('themeToggle');
-  const themeIcon = document.getElementById('themeIcon');
-
-  function syncThemeUI() {
-    const dark = document.documentElement.getAttribute('data-ct-theme') === 'dark';
-    if (themeBtn) themeBtn.setAttribute('aria-pressed', String(dark));
-    if (themeIcon) themeIcon.textContent = dark ? '☀' : '☾';
-  }
-
-  if (themeBtn) {
-    syncThemeUI();
-    themeBtn.addEventListener('click', function () {
-      const next = document.documentElement.getAttribute('data-ct-theme') === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-ct-theme', next);
-      try { localStorage.setItem('porcento-theme', next); } catch (e) {}
-      syncThemeUI();
-    });
-  }
-
-  const tabs = document.querySelectorAll('.mode-btn');
+  const modo = document.getElementById('modo');
   const fieldGroups = document.querySelectorAll('.mode-fields');
   const panel = document.getElementById('panel-calc');
   if (!panel) return;
@@ -58,15 +39,10 @@
   function setMode(mode) {
     if (!['porcentagem', 'desconto', 'variacao'].includes(mode)) mode = 'porcentagem';
     currentMode = mode;
-    tabs.forEach(function (tab) {
-      const active = tab.dataset.mode === mode;
-      tab.classList.toggle('is-active', active);
-      tab.setAttribute('aria-selected', String(active));
-    });
+    if (modo.value !== mode) modo.value = mode;
     fieldGroups.forEach(function (g) {
       g.hidden = g.dataset.fields !== mode;
     });
-    panel.setAttribute('aria-labelledby', 'tab-' + mode);
     calculate();
   }
 
@@ -79,6 +55,7 @@
         resultValue.textContent = '—';
         resultDetail.textContent = 'Digite a porcentagem e o valor para ver o resultado na hora.';
         lastCopyText = '';
+        Kit.show(null);
         return;
       }
       const res = (base * rate) / 100;
@@ -87,6 +64,7 @@
       resultValue.textContent = resStr;
       resultDetail.textContent = 'Fórmula: ' + fmt.format(base) + ' × ' + fmt.format(rate) + ' ÷ 100 = ' + resStr;
       lastCopyText = resStr;
+      Kit.show({ mode: 'porcentagem', rate: rate, base: base, res: res });
       return;
     }
 
@@ -99,6 +77,7 @@
         resultValue.textContent = '—';
         resultDetail.textContent = 'Informe o preço inicial e o percentual de desconto ou acréscimo.';
         lastCopyText = '';
+        Kit.show(null);
         return;
       }
       const delta = (valor * rate) / 100;
@@ -111,6 +90,7 @@
       resultValue.textContent = finalStr;
       resultDetail.textContent = (tipo === 'acrescimo' ? 'Acréscimo: +' : 'Economia: −') + deltaStr + ' (' + fmt2.format(valor) + ' ' + sinal + ' ' + deltaStr + ')';
       lastCopyText = finalStr;
+      Kit.show({ mode: 'desconto', tipo: tipo, valor: valor, delta: delta, final: finalVal });
       return;
     }
 
@@ -121,6 +101,7 @@
       resultValue.textContent = '—';
       resultDetail.textContent = 'Informe os dois valores para comparar a variação percentual.';
       lastCopyText = '';
+      Kit.show(null);
       return;
     }
     if (ini === 0) {
@@ -128,6 +109,7 @@
       resultValue.textContent = '—';
       resultDetail.textContent = 'Não é possível calcular variação percentual dividindo por zero.';
       lastCopyText = '';
+      Kit.show(null);
       return;
     }
     const diff = fin - ini;
@@ -139,13 +121,10 @@
     resultValue.textContent = pctStr;
     resultDetail.textContent = 'Diferença: ' + (diff > 0 ? '+' : '') + fmt.format(diff) + ' · Fórmula: (' + fmt.format(fin) + ' − ' + fmt.format(ini) + ') ÷ ' + fmt.format(Math.abs(ini)) + ' × 100';
     lastCopyText = pctStr;
+    Kit.show({ mode: 'variacao', ini: ini, fin: fin, pct: pctStr });
   }
 
-  tabs.forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      setMode(tab.dataset.mode);
-    });
-  });
+  modo.addEventListener('change', function () { setMode(modo.value); });
 
   Object.values(els).forEach(function (el) {
     if (!el) return;
@@ -156,15 +135,12 @@
   if (copyBtn) {
     copyBtn.addEventListener('click', function () {
       if (!lastCopyText) return;
-      const done = function () {
-        const orig = copyBtn.textContent;
-        copyBtn.textContent = 'Copiado!';
-        setTimeout(function () { copyBtn.textContent = orig; }, 1400);
-      };
+      const done = function () { Kit.toast('Resultado copiado: ' + lastCopyText); };
+      const fail = function () { Kit.toast('Não foi possível copiar. Selecione o valor e copie.', 'danger'); };
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(lastCopyText).then(done).catch(done);
+        navigator.clipboard.writeText(lastCopyText).then(done, fail);
       } else {
-        done();
+        fail();
       }
     });
   }
@@ -186,7 +162,6 @@
         els.varFinal.value = parts[2];
         setMode('variacao');
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   });
 

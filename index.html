@@ -1,18 +1,27 @@
-<!doctype html>
-<html lang="pt-BR">
+<!DOCTYPE html>
+<html lang="pt-BR" data-kit="porcento">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Porcento — Calculadora de Porcentagem, Desconto e Variação</title>
   <meta name="description" content="Calcule porcentagem de um valor, desconto, acréscimo e aumento percentual em segundos no celular, sem cadastro e com a fórmula explicada.">
-  <link rel="canonical" href="https://porcento.191-252-92-53.sslip.io/">
   <meta property="og:title" content="Porcento — Calculadora de Porcentagem Online">
   <meta property="og:description" content="Descubra X% de um valor, aplique descontos ou acréscimos e calcule variação percentual na hora.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://porcento.191-252-92-53.sslip.io/">
-  <script>(function(){try{var t=localStorage.getItem('porcento-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-ct-theme',t);}}catch(e){}})();</script>
-  <link rel="stylesheet" href="/cetrel/tokens.css">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://porcento.191-252-92-53.sslip.io/">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#2B2D30">
+  <meta name="generator" content="Kit Claro 2.0.0">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function(){var d=document.documentElement,m;try{m=localStorage.getItem('ct-theme')||localStorage.getItem('porcento-theme')||localStorage.getItem('recibo-theme')}catch(e){}if(m!=='light'&&m!=='dark'){m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.ctThemeMode='auto'}else d.dataset.ctThemeMode=m;d.dataset.ctTheme=m})()</script>
+  <link rel="stylesheet" href="/cetrel/tokens.css?v=2.0.0">
+  <link rel="stylesheet" href="/kit.css?v=2.0.0">
+  <script src="/cetrel/cetrel.js?v=2.0.0" defer></script>
+  <script src="/kit.js?v=2.0.0" defer></script>
+  <script src="/visual.js?v=2.0.0" defer></script>
+  <script src="/app.js?v=2.0.0" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -28,143 +37,52 @@
   </script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar__inner">
-      <a href="/" class="brand" aria-label="Porcento — página inicial">
-        <span class="brand__mark" aria-hidden="true">%</span>
-        <span class="brand__name">Porcento</span>
-      </a>
-      <button type="button" id="themeToggle" class="theme-btn" aria-label="Alternar tema claro e escuro" aria-pressed="false" title="Alternar tema">
-        <span id="themeIcon" aria-hidden="true">☾</span>
-      </button>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="top no-print"><div class="wrap">
+  <a class="brand" href="/"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M18 6 6 18"/><circle cx="7" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="17" r="2.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Porcento</span></a>
+  <nav aria-label="Principal"><a href="#guias">Guias</a><ct-theme-toggle></ct-theme-toggle></nav>
+</div></header>
+<main id="conteudo" class="wrap">
+<div class="intro"><h1>Calculadora de porcentagem</h1><p>Calcule X% de um valor, desconto, acréscimo ou variação na hora.</p></div>
+<div class="bench">
+  <div class="bench-mode"><ct-segmented id="modo" raised value="porcentagem" label="Modo de cálculo"><option value="porcentagem">Porcentagem</option><option value="desconto">Desconto</option><option value="variacao">Variação</option></ct-segmented></div>
+  <section id="panel-calc" class="split" aria-label="Calculadora">
+    <div class="form">
+      <div class="mode-fields row2" data-fields="porcentagem">
+        <ct-field id="pct-rate" label="Porcentagem" inputmode="decimal" autocomplete="off" value="10" placeholder="Ex.: 10" suffix="%"></ct-field>
+        <ct-field id="pct-base" label="De qual valor?" inputmode="decimal" autocomplete="off" value="250" placeholder="Ex.: 250"></ct-field>
+      </div>
+      <div class="mode-fields stack" data-fields="desconto" hidden>
+        <ct-segmented id="desc-tipo" raised block value="desconto" label="Tipo"><option value="desconto">Desconto (−)</option><option value="acrescimo">Acréscimo (+)</option></ct-segmented>
+        <div class="row2">
+        <ct-field id="desc-valor" label="Valor inicial" inputmode="decimal" autocomplete="off" value="200" placeholder="Ex.: 200"></ct-field>
+        <ct-field id="desc-rate" label="Percentual" inputmode="decimal" autocomplete="off" value="15" placeholder="Ex.: 15" suffix="%"></ct-field>
+        </div>
+      </div>
+      <div class="mode-fields row2" data-fields="variacao" hidden>
+        <ct-field id="var-inicial" label="Valor inicial" inputmode="decimal" autocomplete="off" value="120" placeholder="Ex.: 120"></ct-field>
+        <ct-field id="var-final" label="Valor final" inputmode="decimal" autocomplete="off" value="150" placeholder="Ex.: 150"></ct-field>
+      </div>
+      <div class="quick"><span>Exemplos rápidos</span>
+        <ct-button variant="soft" size="sm" class="example-chip" data-example="porcentagem:15:400">15% de 400</ct-button>
+        <ct-button variant="soft" size="sm" class="example-chip" data-example="desconto:desconto:350:20">20% de desconto em 350</ct-button>
+        <ct-button variant="soft" size="sm" class="example-chip" data-example="desconto:acrescimo:1200:8">8% de acréscimo em 1.200</ct-button>
+        <ct-button variant="soft" size="sm" class="example-chip" data-example="variacao:80:100">De 80 para 100</ct-button>
+      </div>
     </div>
-  </header>
-
-  <main class="container main">
-    <section class="intro">
-      <h1>Calculadora de porcentagem</h1>
-      <p class="intro__sub">Calcule X% de um valor, desconto, acréscimo ou variação na hora.</p>
-    </section>
-
-    <div class="modes" role="tablist" aria-label="Modo de cálculo">
-      <button type="button" role="tab" class="mode-btn is-active" id="tab-porcentagem" data-mode="porcentagem" aria-selected="true" aria-controls="panel-calc">Porcentagem</button>
-      <button type="button" role="tab" class="mode-btn" id="tab-desconto" data-mode="desconto" aria-selected="false" aria-controls="panel-calc">Desconto</button>
-      <button type="button" role="tab" class="mode-btn" id="tab-variacao" data-mode="variacao" aria-selected="false" aria-controls="panel-calc">Variação</button>
+    <div class="out" data-peek>
+      <div class="fig" id="fig" aria-hidden="true"></div>
+      <div aria-live="polite">
+        <span id="resultLabel" class="ans-label">10% de 250</span>
+        <output id="resultValue" class="ans" data-peek-value="Resultado">25</output>
+      </div>
+      <p id="resultDetail" class="eq">Fórmula: 250 × 10 ÷ 100 = 25</p>
+      <div class="actions"><ct-button id="copyBtn" variant="primary" raised icon="copy">Copiar resultado</ct-button></div>
     </div>
-
-    <section id="panel-calc" class="calc-card" role="tabpanel" aria-labelledby="tab-porcentagem">
-      <!-- Modo 1: X% de Y -->
-      <div class="mode-fields" data-fields="porcentagem">
-        <div class="field-row">
-          <div class="field">
-            <label for="pct-rate">Porcentagem (%)</label>
-            <input id="pct-rate" type="text" inputmode="decimal" autocomplete="off" value="10" placeholder="Ex.: 10">
-          </div>
-          <div class="field">
-            <label for="pct-base">De qual valor?</label>
-            <input id="pct-base" type="text" inputmode="decimal" autocomplete="off" value="250" placeholder="Ex.: 250">
-          </div>
-        </div>
-      </div>
-
-      <!-- Modo 2: Desconto / Acréscimo -->
-      <div class="mode-fields" data-fields="desconto" hidden>
-        <div class="field-row field-row--3">
-          <div class="field">
-            <label for="desc-tipo">Tipo</label>
-            <select id="desc-tipo">
-              <option value="desconto">Desconto (-)</option>
-              <option value="acrescimo">Acréscimo (+)</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="desc-valor">Valor inicial</label>
-            <input id="desc-valor" type="text" inputmode="decimal" autocomplete="off" value="200" placeholder="Ex.: 200">
-          </div>
-          <div class="field">
-            <label for="desc-rate">Percentual (%)</label>
-            <input id="desc-rate" type="text" inputmode="decimal" autocomplete="off" value="15" placeholder="Ex.: 15">
-          </div>
-        </div>
-      </div>
-
-      <!-- Modo 3: Variação percentual -->
-      <div class="mode-fields" data-fields="variacao" hidden>
-        <div class="field-row">
-          <div class="field">
-            <label for="var-inicial">Valor inicial</label>
-            <input id="var-inicial" type="text" inputmode="decimal" autocomplete="off" value="120" placeholder="Ex.: 120">
-          </div>
-          <div class="field">
-            <label for="var-final">Valor final</label>
-            <input id="var-final" type="text" inputmode="decimal" autocomplete="off" value="150" placeholder="Ex.: 150">
-          </div>
-        </div>
-      </div>
-
-      <div class="result-box" aria-live="polite">
-        <div class="result-box__top">
-          <div>
-            <span id="resultLabel" class="result-box__label">10% de 250</span>
-            <output id="resultValue" class="result-box__value">25</output>
-          </div>
-          <div class="result-box__actions">
-            <button type="button" id="copyBtn" class="btn-primary">Copiar</button>
-          </div>
-        </div>
-        <p id="resultDetail" class="result-box__detail">Fórmula: 250 × 10 ÷ 100 = 25</p>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2>Exemplos rápidos</h2>
-      <div class="examples">
-        <button type="button" class="example-chip" data-example="porcentagem:15:400">15% de 400</button>
-        <button type="button" class="example-chip" data-example="desconto:desconto:350:20">20% de desconto em 350</button>
-        <button type="button" class="example-chip" data-example="desconto:acrescimo:1200:8">8% de acréscimo em 1.200</button>
-        <button type="button" class="example-chip" data-example="variacao:80:100">De 80 para 100</button>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2>Guias práticos de porcentagem</h2>
-      <div class="guides-grid">
-        <a class="guide-card" href="/como-calcular-porcentagem-de-um-valor.html">
-          <strong>Como calcular a porcentagem de um valor</strong>
-          <span>Fórmula direta e exemplos do dia a dia para achar X% de Y.</span>
-        </a>
-        <a class="guide-card" href="/como-calcular-desconto-em-porcentagem.html">
-          <strong>Como calcular desconto em porcentagem</strong>
-          <span>Descubra quanto economizou e qual é o preço final antes de pagar.</span>
-        </a>
-        <a class="guide-card" href="/como-calcular-aumento-percentual-entre-dois-valores.html">
-          <strong>Como calcular aumento percentual entre dois valores</strong>
-          <span>Compare preços, contas ou reajustes entendendo a base da conta.</span>
-        </a>
-        <a class="guide-card" href="/como-calcular-reajuste-salarial.html">
-          <strong>Como calcular reajuste salarial de 5%, 6% ou 10%</strong>
-          <span>Descubra o valor do aumento e o novo salário bruto passo a passo.</span>
-        </a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <section class="kc-more no-print" aria-label="Mais ferramentas do dia a dia">
-      <h2 class="kc-more__title">Mais ferramentas do dia a dia</h2>
-      <p class="kc-more__lead">Talvez estas também ajudem:</p>
-      <nav class="kc-more__links" aria-label="Ferramentas relacionadas">
-        <a href="https://juros.191-252-92-53.sslip.io/">Juro Claro</a>
-        <a href="https://proporcao.191-252-92-53.sslip.io/">Proporção Clara</a>
-        <a href="https://metragem.191-252-92-53.sslip.io/">Metragem Clara</a>
-        <a class="kc-more__all" href="https://kitclaro.191-252-92-53.sslip.io/">Ver todas as ferramentas</a>
-      </nav>
-    </section>
-    <div class="container footer__inner">
-      <p>Cálculo 100% local no navegador, sem cadastro e sem envio de dados.</p>
+  </section>
 </div>
-  </footer>
-
-  <script src="/app.js" defer></script>
+<section class="sec no-print" id="guias" aria-labelledby="guias-t"><h2 id="guias-t">Guias práticos de porcentagem</h2><div class="guides"><a href="/como-calcular-porcentagem-de-um-valor.html"><strong>Como calcular a porcentagem de um valor</strong><span>Fórmula direta e exemplos do dia a dia para achar X% de Y.</span></a><a href="/como-calcular-desconto-em-porcentagem.html"><strong>Como calcular desconto em porcentagem</strong><span>Descubra quanto economizou e qual é o preço final antes de pagar.</span></a><a href="/como-calcular-aumento-percentual-entre-dois-valores.html"><strong>Como calcular aumento percentual entre dois valores</strong><span>Compare preços, contas ou reajustes entendendo a base da conta.</span></a><a href="/como-calcular-reajuste-salarial.html"><strong>Como calcular reajuste salarial de 5%, 6% ou 10%</strong><span>Descubra o valor do aumento e o novo salário bruto passo a passo.</span></a></div></section>
+</main>
+<footer class="bottom no-print"><div class="wrap"><section aria-label="Mais ferramentas do dia a dia"><h2>Mais ferramentas do dia a dia</h2><nav class="more" aria-label="Ferramentas relacionadas"><a href="https://juros.191-252-92-53.sslip.io/"><span class="mark" data-kit="juros" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" d="M5 20v-4M12 20V11M19 20V4"/></svg></span>Juro Claro</a><a href="https://proporcao.191-252-92-53.sslip.io/"><span class="mark" data-kit="proporcao" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4" d="M4 7.500h6M4 16.500h11M15 7.500h5M20 16.500h0"/></svg></span>Proporção Clara</a><a href="https://metragem.191-252-92-53.sslip.io/"><span class="mark" data-kit="metragem" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4 4h16v16H4zM4 12h8M12 4v16"/></svg></span>Metragem Clara</a><a class="all" href="https://kitclaro.191-252-92-53.sslip.io/">Ver todas as ferramentas</a></nav></section><div class="fine"><span>Cálculo 100% local no navegador, sem cadastro e sem envio de dados</span></div></div></footer>
 </body>
 </html>
